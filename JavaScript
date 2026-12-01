@@ -1,61 +1,392 @@
-function bookHotel(hotelName, hotelPrice) {
-document.getElementById("hotel").value = hotelName;
-document.getElementById("price").value = hotelPrice;
+const hotels = [
 
-document.getElementById("booking").scrollIntoView({
-    behavior: "smooth"
-});
+    {
+        id: 1,
+        name: "The Naini Retreat",
+        location: "Nainital",
+        price: 6500,
+        rating: "4.6",
+        image: "https://assets.simplotel.com/simplotel/image/upload/x_0%2Cy_95%2Cw_1824%2Ch_1026%2Cr_0%2Cc_crop/q_80%2Cw_900%2Cdpr_1%2Cf_auto%2Cfl_progressive%2Cc_limit/the-naini-retreat-nainital/Facade_er2z38",
+        website: "https://www.leisurehotels.co.in/nainital/naini-retreat/gallery.html"
+    },
+
+    {
+        id: 2,
+        name: "Aloha on the Ganges",
+        location: "Rishikesh",
+        price: 5500,
+        rating: "4.5",
+        image: "https://assets.simplotel.com/simplotel/image/upload/x_500%2Cy_0%2Cw_2001%2Ch_2001%2Cr_0%2Cc_crop%2Cq_80%2Cfl_progressive/w_900%2Cf_auto%2Cc_fit/aloha-on-the-ganges/Dlx_Royal_Room_%281%29_312f31de",
+        website: "https://www.alohaontheganges.com/gallery.html"
+    },
+
+    {
+        id: 3,
+        name: "Blue Poppy Premier",
+        location: "Joshimath",
+        price: 4500,
+        rating: "4.7",
+        image: "https://bluepoppyresorts.com/assets/img/premier17-w.jpg",
+        website: "https://bluepoppyresorts.com/"
+    },
+
+    {
+        id: 4,
+        name: "Sun n Snow Inn",
+        location: "Kausani",
+        price: 3500,
+        rating: "4.3",
+        image: "https://assets.simplotel.com/simplotel/image/upload/x_1%2Cy_0%2Cw_956%2Ch_538%2Cr_0%2Cc_crop%2Cq_80%2Cfl_progressive/w_55%2Ch_55%2Cc_fill%2Cf_auto/sun-n-snow-inn-hotel-kausani/Expansive_Garden_Sun_n_Snow_Hotel_Kausani_Resorts_in_Uttarakhand_c78arc",
+        website: "https://www.sunnsnowinnkausani.com/gallery.html"
+    }
+
+];
+
+const hotelContainer = document.getElementById("hotelContainer");
+const selectedHotel = document.getElementById("selectedHotel");
+
+function displayHotels(list) {
+
+    hotelContainer.innerHTML = "";
+
+    if (list.length === 0) {
+        hotelContainer.innerHTML = "<p>No hotels found.</p>";
+        return;
+    }
+
+    list.forEach(hotel => {
+
+        const card = document.createElement("div");
+        card.className = "hotel-card";
+
+        card.innerHTML = `
+            <img src="${hotel.image}" alt="${hotel.name}"
+                 onerror="this.src='https://placehold.co/600x400?text=Hotel+Photo'">
+
+            <div class="hotel-info">
+
+                <h3>${hotel.name}</h3>
+
+                <p>📍 ${hotel.location}, Uttarakhand</p>
+
+                <p>⭐ ${hotel.rating} Rating</p>
+
+                <p>
+                    Official Hotel:
+                    <a href="${hotel.website}" target="_blank"
+                       rel="noopener">View Gallery</a>
+                </p>
+
+                <div class="hotel-bottom">
+
+                    <div class="hotel-price">
+                        ₹${hotel.price}
+                        <small>/ night (Demo)</small>
+                    </div>
+
+                    <button onclick="chooseHotel(${hotel.id})">
+                        Book Now
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        hotelContainer.appendChild(card);
+
+    });
 
 }
 
-document.getElementById("bookingForm").addEventListener("submit", function(event) {
+function loadHotelOptions() {
 
-event.preventDefault();
+    hotels.forEach(hotel => {
 
-let name = document.getElementById("name").value;
-let email = document.getElementById("email").value;
-let hotel = document.getElementById("hotel").value;
-let checkin = document.getElementById("checkin").value;
-let checkout = document.getElementById("checkout").value;
-let price = Number(document.getElementById("price").value);
+        const option = document.createElement("option");
 
-let startDate = new Date(checkin);
-let endDate = new Date(checkout);
+        option.value = hotel.id;
+        option.textContent = hotel.name;
 
-let days = Math.round((endDate - startDate) / (1000 * 60 * 60 * 24));
+        selectedHotel.appendChild(option);
 
-if (days <= 0) {
-    alert("Please select a valid Check-out date!");
-    return;
+    });
+
 }
 
-let total = days * price;
+function chooseHotel(id) {
 
-let booking = {
-    name: name,
-    email: email,
-    hotel: hotel,
-    checkin: checkin,
-    checkout: checkout,
-    nights: days,
-    total: total
-};
+    selectedHotel.value = id;
 
-let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+    document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+    });
 
-bookings.push(booking);
+    calculatePrice();
 
-localStorage.setItem("bookings", JSON.stringify(bookings));
+}
 
-document.getElementById("result").innerHTML = `
-    <h3>Booking Successful! 🎉</h3>
-    <p>Name: ${name}</p>
-    <p>Hotel: ${hotel}</p>
-    <p>Total Nights: ${days}</p>
-    <p>Total Amount: ₹${total}</p>
-    <p>Booking Saved Successfully!</p>
-`;
+// SEARCH
 
-document.getElementById("bookingForm").reset();
+function searchHotels() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const location = document.getElementById("locationFilter").value;
+
+    const filtered = hotels.filter(hotel => {
+
+        const matchName = hotel.name.toLowerCase().includes(search);
+
+        const matchLocation = hotel.location.toLowerCase().includes(search);
+
+        const matchFilter =
+            location === "all" || hotel.location === location;
+
+        return (matchName || matchLocation) && matchFilter;
+
+    });
+
+    displayHotels(filtered);
+
+}
+
+document.getElementById("searchBtn")
+    .addEventListener("click", searchHotels);
+
+document.getElementById("searchInput")
+    .addEventListener("input", searchHotels);
+
+document.getElementById("locationFilter")
+    .addEventListener("change", searchHotels);
+
+
+// DATE SETTINGS
+
+const today = new Date().toISOString().split("T")[0];
+
+const checkIn = document.getElementById("checkIn");
+const checkOut = document.getElementById("checkOut");
+
+checkIn.min = today;
+checkOut.min = today;
+
+checkIn.addEventListener("change", () => {
+
+    checkOut.min = checkIn.value;
+
+    if (checkOut.value && checkOut.value <= checkIn.value) {
+        checkOut.value = "";
+    }
+
+    calculatePrice();
 
 });
+
+checkOut.addEventListener("change", calculatePrice);
+
+selectedHotel.addEventListener("change", calculatePrice);
+
+
+// PRICE CALCULATION
+
+function calculatePrice() {
+
+    const id = Number(selectedHotel.value);
+
+    const hotel = hotels.find(item => item.id === id);
+
+    const start = new Date(checkIn.value);
+    const end = new Date(checkOut.value);
+
+    let nights = 0;
+
+    if (checkIn.value && checkOut.value) {
+        nights = Math.round((end - start) / 86400000);
+    }
+
+    if (!hotel || nights <= 0) {
+
+        document.getElementById("pricePreview").textContent =
+            "Total Amount: ₹0";
+
+        return;
+
+    }
+
+    const total = hotel.price * nights;
+
+    document.getElementById("pricePreview").textContent =
+        `Total: ₹${total.toLocaleString("en-IN")} (${nights} nights)`;
+
+}
+
+
+// SAVE BOOKINGS
+
+function getBookings() {
+
+    return JSON.parse(localStorage.getItem("stayEasyBookings")) || [];
+
+}
+
+document.getElementById("bookingForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const hotel = hotels.find(
+            item => item.id === Number(selectedHotel.value)
+        );
+
+        const start = new Date(checkIn.value);
+        const end = new Date(checkOut.value);
+
+        const nights = Math.round((end - start) / 86400000);
+
+        if (!hotel || nights <= 0) {
+
+            alert("Please select valid hotel and dates.");
+            return;
+
+        }
+
+        const booking = {
+
+            bookingId: Date.now(),
+
+            name: document.getElementById("customerName").value,
+
+            email: document.getElementById("customerEmail").value,
+
+            hotel: hotel.name,
+
+            location: hotel.location,
+
+            checkIn: checkIn.value,
+
+            checkOut: checkOut.value,
+
+            guests: document.getElementById("guests").value,
+
+            nights: nights,
+
+            total: hotel.price * nights
+
+        };
+
+        const bookings = getBookings();
+
+        bookings.push(booking);
+
+        localStorage.setItem(
+            "stayEasyBookings",
+            JSON.stringify(bookings)
+        );
+
+        alert("Booking Saved Successfully!");
+
+        this.reset();
+
+        checkIn.min = today;
+        checkOut.min = today;
+
+        calculatePrice();
+
+        showBookings();
+
+    });
+
+
+// SHOW BOOKINGS
+
+function showBookings() {
+
+    const bookingList = document.getElementById("bookingList");
+
+    const bookings = getBookings();
+
+    bookingList.innerHTML = "";
+
+    if (bookings.length === 0) {
+
+        bookingList.innerHTML = "<p>No bookings available.</p>";
+
+        return;
+
+    }
+
+    bookings.forEach(booking => {
+
+        const item = document.createElement("div");
+
+        item.className = "booking-item";
+
+        item.innerHTML = `
+
+            <div>
+                <h3>${booking.hotel}</h3>
+
+                <p>Guest: ${booking.name}</p>
+
+                <p>Location: ${booking.location}</p>
+
+                <p>Check-in: ${booking.checkIn}</p>
+
+                <p>Check-out: ${booking.checkOut}</p>
+
+                <p>Guests: ${booking.guests}</p>
+
+                <p>Nights: ${booking.nights}</p>
+
+                <h3>Total: ₹${booking.total.toLocaleString("en-IN")}</h3>
+
+                <small>Booking ID: ${booking.bookingId}</small>
+            </div>
+
+            <button class="cancel-btn"
+                onclick="cancelBooking(${booking.bookingId})">
+                Cancel Booking
+            </button>
+
+        `;
+
+        bookingList.appendChild(item);
+
+    });
+
+}
+
+
+// CANCEL BOOKING
+
+function cancelBooking(id) {
+
+    if (!confirm("Are you sure you want to cancel this booking?")) {
+        return;
+    }
+
+    const updatedBookings = getBookings().filter(
+        booking => booking.bookingId !== id
+    );
+
+    localStorage.setItem(
+        "stayEasyBookings",
+        JSON.stringify(updatedBookings)
+    );
+
+    showBookings();
+
+    alert("Booking Cancelled!");
+
+}
+
+
+// INITIALIZE WEBSITE
+
+displayHotels(hotels);
+
+loadHotelOptions();
+
+showBookings();
