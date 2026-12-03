@@ -3,13 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uttarakhand Homestay & Food Portal</title>
+  <title>Joshimath & Dumak Homestay & Food Portal</title>
   <style>
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #333; }
-    header { background: #073763; color: white; padding: 25px 20px; text-align: center; user-select: none; }
-    header h1 { margin: 0; font-size: 1.8rem; cursor: pointer; }
+    header { background: #073763; color: white; padding: 25px 20px; text-align: center; position: relative; }
+    header h1 { margin: 0; font-size: 1.8rem; }
     header p { margin: 5px 0 0; color: #cbd5e1; font-size: 0.95rem; }
     
+    /* सीक्रेट डॉट (ऊपरी दाएं कोने में - सिर्फ तेरे लिए) */
+    .secret-dot {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 24px;
+      height: 24px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.12);
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
     .container { max-width: 950px; margin: 20px auto; padding: 0 15px; }
     .section-title { color: #073763; border-bottom: 2px solid #1ea7fd; padding-bottom: 8px; margin-top: 30px; font-size: 1.3rem; }
     
@@ -47,7 +61,7 @@
     .btn-whatsapp { background: #25d366; color: white; width: 100%; padding: 12px; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
     .btn-whatsapp:hover { background: #1ebe5d; }
 
-    /* SECRET ADMIN PANEL (By Default 100% Hidden) */
+    /* SECRET ADMIN PANEL */
     #adminPanel { display: none; background: #1e293b; color: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 2px solid #38bdf8; }
     #adminPanel h2 { margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 10px; }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -59,15 +73,16 @@
 </head>
 <body>
 
-  <!-- HEADER (5 बार क्लिक करने पर तेरा सीक्रेट एडमिन पैनल खुलेगा) -->
+  <!-- HEADER (ऊपरी दाएं कोने पर '•' दबाकर पासवर्ड suraj123 डाल) -->
   <header>
-    <h1 id="secretTrigger" onclick="handleSecretTap()">🏔️ Gopeshwar Stays & Dine</h1>
+    <button class="secret-dot" onclick="openAdminPrompt()" title="Admin">•</button>
+    <h1>🏔️ Joshimath & Dumak Stays & Dine</h1>
     <p>Local Homestays, Direct Owner Contacts & WhatsApp Booking</p>
   </header>
 
   <div class="container">
 
-    <!-- SECRET ADMIN PANEL (सिर्फ तेरे लिए) -->
+    <!-- SECRET ADMIN PANEL -->
     <div id="adminPanel">
       <button class="close-admin" onclick="closeAdmin()">✖ Close Admin</button>
       <h2>🔐 Suraj's Private Admin Dashboard</h2>
@@ -76,11 +91,11 @@
       <div class="admin-grid">
         <div>
           <label>Hotel / Homestay Name</label>
-          <input type="text" id="aHotelName" placeholder="e.g. Kedarnath View Stay">
+          <input type="text" id="aHotelName" placeholder="e.g. Dumak Valley Homestay">
         </div>
         <div>
           <label>Location Address</label>
-          <input type="text" id="aLocation" placeholder="e.g. Chopta Road, Gopeshwar">
+          <input type="text" id="aLocation" placeholder="e.g. Dumak Village, Joshimath">
         </div>
         <div>
           <label>Room Rate (₹ per night)</label>
@@ -160,25 +175,24 @@
   </div>
 
   <script>
-    // Default Data (अगर कुछ ऐड नहीं किया तो ये दिखेगा)
     const defaultHotels = [
       {
-        name: "Pahadi Wooden Homestay",
-        location: "Near Rudranath Trek Route, Gopeshwar",
+        name: "Dumak Himalayan Homestay",
+        location: "Dumak Village, Joshimath",
         price: "1,500",
         owner: "Ramesh Singh",
         phone: "919837000000",
-        map: "https://maps.google.com/?q=Gopeshwar",
+        map: "https://maps.google.com/?q=Dumak+Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
       },
       {
-        name: "Valley View Inn",
-        location: "Main Market, Gopeshwar",
+        name: "Joshimath Valley View Inn",
+        location: "Main Market, Joshimath",
         price: "2,000",
         owner: "Suresh Rawat",
         phone: "919412000000",
-        map: "https://maps.google.com/?q=Gopeshwar+Market",
+        map: "https://maps.google.com/?q=Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
       }
@@ -190,27 +204,18 @@
       { dish: "Pahadi Herbal Tea & Organic Snacks", price: "60" }
     ];
 
-    let hotels = JSON.parse(localStorage.getItem('suraj_hotels')) || defaultHotels;
-    let foods = JSON.parse(localStorage.getItem('suraj_foods')) || defaultFood;
+    let hotels = JSON.parse(localStorage.getItem('suraj_hotels_jd')) || defaultHotels;
+    let foods = JSON.parse(localStorage.getItem('suraj_foods_jd')) || defaultFood;
     let isAdmin = false;
 
-    // 5-Tap Secret Trigger Logic
-    let tapCount = 0;
-    let tapTimer;
-    function handleSecretTap() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
-      if (tapCount === 5) {
-        tapCount = 0;
-        const pass = prompt("Enter Admin Passcode:");
-        if (pass === "suraj123") {
-          isAdmin = true;
-          document.getElementById('adminPanel').style.display = 'block';
-          renderAll();
-        } else if (pass !== null) {
-          alert("Wrong Passcode!");
-        }
+    function openAdminPrompt() {
+      const pass = prompt("Enter Admin Passcode:");
+      if (pass === "suraj123") {
+        isAdmin = true;
+        document.getElementById('adminPanel').style.display = 'block';
+        renderAll();
+      } else if (pass !== null) {
+        alert("Wrong Passcode!");
       }
     }
 
@@ -220,7 +225,6 @@
       renderAll();
     }
 
-    // Image File to Base64 Helper
     function getBase64(file) {
       return new Promise((resolve) => {
         if (!file) { resolve(null); return; }
@@ -230,7 +234,6 @@
       });
     }
 
-    // Add New Hotel
     async function addHotel() {
       const name = document.getElementById('aHotelName').value.trim();
       const location = document.getElementById('aLocation').value.trim();
@@ -253,9 +256,8 @@
       const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
 
       hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg });
-      localStorage.setItem('suraj_hotels', JSON.stringify(hotels));
+      localStorage.setItem('suraj_hotels_jd', JSON.stringify(hotels));
       
-      // Clear inputs
       ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg'].forEach(id => document.getElementById(id).value = '');
       renderAll();
       alert("✅ New Homestay Added!");
@@ -264,18 +266,17 @@
     function deleteHotel(index) {
       if (confirm("Delete this homestay?")) {
         hotels.splice(index, 1);
-        localStorage.setItem('suraj_hotels', JSON.stringify(hotels));
+        localStorage.setItem('suraj_hotels_jd', JSON.stringify(hotels));
         renderAll();
       }
     }
 
-    // Add Food Item
     function addFood() {
       const dish = document.getElementById('aDishName').value.trim();
       const price = document.getElementById('aDishPrice').value.trim();
       if (!dish || !price) { alert("Enter dish name and price!"); return; }
       foods.push({ dish, price });
-      localStorage.setItem('suraj_foods', JSON.stringify(foods));
+      localStorage.setItem('suraj_foods_jd', JSON.stringify(foods));
       document.getElementById('aDishName').value = '';
       document.getElementById('aDishPrice').value = '';
       renderAll();
@@ -283,11 +284,10 @@
 
     function deleteFood(index) {
       foods.splice(index, 1);
-      localStorage.setItem('suraj_foods', JSON.stringify(foods));
+      localStorage.setItem('suraj_foods_jd', JSON.stringify(foods));
       renderAll();
     }
 
-    // Render Hotels, Menu, and Booking Dropdown
     function renderAll() {
       const grid = document.getElementById('hotelGrid');
       const select = document.getElementById('fhotel');
@@ -336,7 +336,6 @@
       });
     }
 
-    // Send Booking Directly to Selected Hotel Owner's WhatsApp
     function sendToWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('fname').value;
