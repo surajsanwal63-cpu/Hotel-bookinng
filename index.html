@@ -18,7 +18,7 @@
       width: 24px;
       height: 24px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.2);
       border: none;
       font-size: 16px;
       cursor: pointer;
@@ -64,4 +64,295 @@
     /* SECRET ADMIN PANEL */
     #adminPanel { display: none; background: #1e293b; color: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 2px solid #38bdf8; }
     #adminPanel h2 { margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 10px; }
-    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    #adminPanel input { background: #0f172a; color: white; border: 1px solid #475569; padding: 9px; border-radius: 6px; width: 100%; box-sizing: border-box; }
+    #adminPanel label { font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 4px; }
+    .admin-btn { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; margin-top: 10px; width: 100%; }
+    .close-admin { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <button class="secret-dot" onclick="openAdminPrompt()" title="Admin">•</button>
+    <h1>🏔️ Joshimath & Dumak Stays & Dine</h1>
+    <p>Local Homestays, Direct Owner Contacts & WhatsApp Booking</p>
+  </header>
+
+  <div class="container">
+
+    <!-- SECRET ADMIN PANEL -->
+    <div id="adminPanel">
+      <button class="close-admin" onclick="closeAdmin()">✖ Close Admin</button>
+      <h2>🔐 Suraj's Private Admin Dashboard</h2>
+      
+      <h3 style="color: #cbd5e1; font-size: 1rem;">1. Add New Homestay / Hotel</h3>
+      <div class="admin-grid">
+        <div>
+          <label>Hotel / Homestay Name</label>
+          <input type="text" id="aHotelName" placeholder="e.g. Dumak Valley Homestay">
+        </div>
+        <div>
+          <label>Location Address</label>
+          <input type="text" id="aLocation" placeholder="e.g. Dumak Village, Joshimath">
+        </div>
+        <div>
+          <label>Room Rate (₹ per night - Numbers only)</label>
+          <input type="number" id="aPrice" placeholder="e.g. 1500">
+        </div>
+        <div>
+          <label>Owner Name</label>
+          <input type="text" id="aOwnerName" placeholder="e.g. Mohan Singh">
+        </div>
+        <div>
+          <label>Owner Phone & WhatsApp (with 91)</label>
+          <input type="text" id="aPhone" placeholder="e.g. 919837000000">
+        </div>
+        <div>
+          <label>Google Map Link (Optional)</label>
+          <input type="text" id="aMap" placeholder="Paste Google Map URL">
+        </div>
+        <div>
+          <label>Homestay Photo (Upload from Device)</label>
+          <input type="file" id="aHotelImg" accept="image/*">
+        </div>
+        <div>
+          <label>Owner Photo (Upload from Device)</label>
+          <input type="file" id="aOwnerImg" accept="image/*">
+        </div>
+      </div>
+      <button class="admin-btn" onclick="addHotel()">➕ Add Hotel to Website</button>
+
+      <hr style="border-color: #334155; margin: 20px 0;">
+
+      <h3 style="color: #cbd5e1; font-size: 1rem;">2. Add Food Menu Item</h3>
+      <div class="admin-grid">
+        <div>
+          <label>Dish Name</label>
+          <input type="text" id="aDishName" placeholder="e.g. Pahadi Special Thali">
+        </div>
+        <div>
+          <label>Price (₹ - Numbers only)</label>
+          <input type="number" id="aDishPrice" placeholder="e.g. 250">
+        </div>
+      </div>
+      <button class="admin-btn" onclick="addFood()">➕ Add Food Item</button>
+    </div>
+
+    <!-- HOMESTAYS & HOTELS SECTION -->
+    <h2 class="section-title">🏡 Verified Homestays & Hotels</h2>
+    <div class="grid" id="hotelGrid"></div>
+
+    <!-- TRADITIONAL FOOD MENU SECTION -->
+    <h2 class="section-title">🍛 Traditional Pahadi Food Menu</h2>
+    <div class="menu-box" id="foodMenuBox"></div>
+
+    <!-- WHATSAPP BOOKING FORM SECTION -->
+    <h2 class="section-title">📝 Quick Room Booking (via WhatsApp)</h2>
+    <div class="form-box">
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label>Full Name (पूरा नाम)</label>
+          <input type="text" id="fname" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number (मोबाइल नंबर)</label>
+          <input type="tel" id="fphone" placeholder="Enter your mobile number" required>
+        </div>
+        <div class="form-group">
+          <label>Government ID / Aadhaar (आईडी नंबर)</label>
+          <input type="text" id="fid" placeholder="Enter Aadhaar or ID Number" required>
+        </div>
+        <div class="form-group">
+          <label>Select Homestay (होटल चुनें - बुकिंग सीधे होटल वाले के WhatsApp पर जाएगी)</label>
+          <select id="fhotel" required></select>
+        </div>
+        <button type="submit" class="btn-whatsapp">💬 Send Booking via WhatsApp</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    const defaultHotels = [
+      {
+        name: "Dumak Himalayan Homestay",
+        location: "Dumak Village, Joshimath",
+        price: "1500",
+        owner: "Ramesh Singh",
+        phone: "919837000000",
+        map: "https://maps.google.com/?q=Dumak+Joshimath",
+        hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
+        ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+      },
+      {
+        name: "Joshimath Valley View Inn",
+        location: "Main Market, Joshimath",
+        price: "2000",
+        owner: "Suresh Rawat",
+        phone: "919412000000",
+        map: "https://maps.google.com/?q=Joshimath",
+        hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
+        ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
+      }
+    ];
+
+    const defaultFood = [
+      { dish: "Pahadi Special Thali (Mandwa Roti, Gahat Dal, Aalu Gutke)", price: "250" },
+      { dish: "Local Arsa & Kafuli Combo", price: "150" },
+      { dish: "Pahadi Herbal Tea & Organic Snacks", price: "60" }
+    ];
+
+    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v3')) || defaultHotels;
+    let foods = JSON.parse(localStorage.getItem('suraj_food_v3')) || defaultFood;
+    let isAdmin = false;
+
+    function openAdminPrompt() {
+      const pass = prompt("Enter Admin Passcode:");
+      if (pass === "suraj123") {
+        isAdmin = true;
+        document.getElementById('adminPanel').style.display = 'block';
+        renderAll();
+      } else if (pass !== null) {
+        alert("Wrong Passcode!");
+      }
+    }
+
+    function closeAdmin() {
+      isAdmin = false;
+      document.getElementById('adminPanel').style.display = 'none';
+      renderAll();
+    }
+
+    function getBase64(file) {
+      return new Promise((resolve) => {
+        if (!file) { resolve(null); return; }
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addHotel() {
+      const name = document.getElementById('aHotelName').value.trim();
+      const location = document.getElementById('aLocation').value.trim();
+      const price = document.getElementById('aPrice').value.trim();
+      const owner = document.getElementById('aOwnerName').value.trim();
+      let phone = document.getElementById('aPhone').value.trim().replace(/\D/g, '');
+      const mapInput = document.getElementById('aMap').value.trim();
+
+      if (!name || !location || !price || !owner || !phone) {
+        alert("Please fill all main details!");
+        return;
+      }
+      if (phone.length === 10) phone = "91" + phone;
+
+      const hotelFile = document.getElementById('aHotelImg').files[0];
+      const ownerFile = document.getElementById('aOwnerImg').files[0];
+
+      const hotelImg = await getBase64(hotelFile) || "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80";
+      const ownerImg = await getBase64(ownerFile) || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80";
+      const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
+
+      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg });
+      localStorage.setItem('suraj_portal_v3', JSON.stringify(hotels));
+      
+      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg'].forEach(id => document.getElementById(id).value = '');
+      renderAll();
+      alert("✅ New Homestay Added!");
+    }
+
+    function deleteHotel(index) {
+      if (confirm("Delete this homestay?")) {
+        hotels.splice(index, 1);
+        localStorage.setItem('suraj_portal_v3', JSON.stringify(hotels));
+        renderAll();
+      }
+    }
+
+    function addFood() {
+      const dish = document.getElementById('aDishName').value.trim();
+      const price = document.getElementById('aDishPrice').value.trim();
+      if (!dish || !price) { alert("Enter dish name and price!"); return; }
+      foods.push({ dish, price });
+      localStorage.setItem('suraj_food_v3', JSON.stringify(foods));
+      document.getElementById('aDishName').value = '';
+      document.getElementById('aDishPrice').value = '';
+      renderAll();
+    }
+
+    function deleteFood(index) {
+      foods.splice(index, 1);
+      localStorage.setItem('suraj_food_v3', JSON.stringify(foods));
+      renderAll();
+    }
+
+    function renderAll() {
+      const grid = document.getElementById('hotelGrid');
+      const select = document.getElementById('fhotel');
+      grid.innerHTML = '';
+      select.innerHTML = '';
+
+      hotels.forEach((h, index) => {
+        const displayPhone = h.phone.startsWith('91') ? '+' + h.phone.slice(0,2) + ' ' + h.phone.slice(2) : h.phone;
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${h.hotelImg}" class="card-img" alt="Homestay">
+            <div class="card-body">
+              <h3>${h.name}</h3>
+              <p>📍 ${h.location}</p>
+              <div class="owner-box">
+                <img src="${h.ownerImg}" class="owner-pic" alt="Owner">
+                <div class="owner-details">
+                  <strong>Owner:</strong> ${h.owner}<br>
+                  <strong>Contact:</strong> ${displayPhone}
+                </div>
+              </div>
+              <div class="price">₹ ${h.price} / night</div>
+              <div class="btn-group">
+                <a href="tel:+${h.phone}" class="btn btn-call">📞 Call Owner</a>
+                <a href="${h.map}" target="_blank" class="btn">📍 Map</a>
+              </div>
+              <button class="btn-del" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deleteHotel(${index})">🗑️ Delete Hotel</button>
+            </div>
+          </div>
+        `;
+        select.innerHTML += `<option value="${index}">${h.name} (₹${h.price}) - Owner: ${h.owner}</option>`;
+      });
+
+      const menuBox = document.getElementById('foodMenuBox');
+      menuBox.innerHTML = '';
+      foods.forEach((f, index) => {
+        menuBox.innerHTML += `
+          <div class="menu-item">
+            <span>${f.dish}</span>
+            <div>
+              <strong>₹ ${f.price}</strong>
+              ${isAdmin ? `<button style="margin-left:10px; background:#ef4444; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="deleteFood(${index})">✖</button>` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('fname').value;
+      const phone = document.getElementById('fphone').value;
+      const idNum = document.getElementById('fid').value;
+      const hotelIndex = document.getElementById('fhotel').value;
+      
+      const selectedHotel = hotels[hotelIndex];
+      const ownerWhatsApp = selectedHotel.phone;
+
+      const message = `Hello ${selectedHotel.owner}, I want to book a room!%0a%0a*Hotel:* ${selectedHotel.name}%0a*Guest Name:* ${name}%0a*Phone:* ${phone}%0a*ID Number:* ${idNum}`;
+
+      window.open(`https://wa.me/${ownerWhatsApp}?text=${message}`, '_blank');
+    }
+
+    renderAll();
+  </script>
+
+</body>
+</html>
