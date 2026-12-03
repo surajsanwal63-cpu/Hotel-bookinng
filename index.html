@@ -1,88 +1,165 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StayEasy - Hotel Booking</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uttarakhand Homestay & Food Portal</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #333; }
+    header { background: #073763; color: white; padding: 25px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header p { margin: 5px 0 0; color: #cbd5e1; font-size: 0.95rem; }
+    
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+    .section-title { color: #073763; border-bottom: 2px solid #1ea7fd; padding-bottom: 8px; margin-top: 30px; font-size: 1.3rem; }
+    
+    /* Hotel Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 15px; }
+    .card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .card img { width: 100%; height: 170px; object-fit: cover; }
+    .card-body { padding: 15px; }
+    .card-body h3 { margin: 0 0 5px; color: #0f172a; font-size: 1.1rem; }
+    .card-body p { margin: 0 0 8px; color: #64748b; font-size: 0.85rem; }
+    .owner-info { background: #f8fafc; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.85rem; color: #334155; }
+    .price { color: #10b981; font-weight: bold; font-size: 1rem; margin-bottom: 12px; }
+    
+    .btn-group { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; background: #1ea7fd; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; border: none; cursor: pointer; }
+    .btn:hover { background: #0284c7; }
+    .btn-call { background: #10b981; }
+    .btn-call:hover { background: #059669; }
+
+    /* Food Menu Box */
+    .menu-box { background: #fff; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 15px; }
+    .menu-item { padding: 12px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item strong { color: #c86428; font-size: 1.05rem; }
+
+    /* Booking Form Box */
+    .form-box { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 20px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #334155; }
+    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 0.9rem; }
+    .form-group input:focus { border-color: #1ea7fd; outline: none; }
+    .btn-whatsapp { background: #25d366; color: white; width: 100%; padding: 12px; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+  </style>
 </head>
-<body><header>
-    <h1>StayEasy 🏨</h1>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#hotels">Hotels</a>
-        <a href="#booking">Booking</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+<body>
 
-<section class="hero" id="home">
-    <h2>Find Your Perfect Stay</h2>
-    <p>Book your favourite hotel at the best price.</p>
-    <a href="#hotels" class="btn">Explore Hotels</a>
-</section>
+  <!-- HEADER SECTION -->
+  <header>
+    <h1>🏔️ Gopeshwar Stays & Dine</h1>
+    <p>Local Homestays, Direct Owner Contacts & WhatsApp Booking</p>
+  </header>
 
-<section class="hotels" id="hotels">
-    <h2>Popular Hotels</h2>
-
-    <div class="hotel-container">
-
-        <div class="hotel-card">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" alt="Luxury Hotel">
-            <h3>Mountain View Hotel</h3>
-            <p>Location: Mussoorie</p>
-            <p>Price: ₹2500 / Night</p>
-            <button onclick="bookHotel('Mountain View Hotel',2500)">Book Now</button>
+  <div class="container">
+    
+    <!-- HOMESTAYS & HOTELS SECTION -->
+    <h2 class="section-title">🏡 Verified Homestays & Hotels</h2>
+    <div class="grid">
+      
+      <!-- Hotel 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80" alt="Homestay Photo">
+        <div class="card-body">
+          <h3>Pahadi Wooden Homestay</h3>
+          <p>📍 Near Rudranath Trek Route, Gopeshwar</p>
+          <div class="owner-info">
+            👤 <strong>Owner:</strong> Ramesh Singh<br>
+            📞 <strong>Contact:</strong> +91 98370XXXXX
+          </div>
+          <div class="price">₹ 1,500 / night</div>
+          <div class="btn-group">
+            <a href="tel:9837000000" class="btn btn-call">📞 Call Owner</a>
+            <a href="https://maps.google.com/?q=Gopeshwar" target="_blank" class="btn">📍 Map</a>
+          </div>
         </div>
+      </div>
 
-        <div class="hotel-card">
-            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Luxury Resort">
-            <h3>Royal Palace Hotel</h3>
-            <p>Location: Dehradun</p>
-            <p>Price: ₹3000 / Night</p>
-            <button onclick="bookHotel('Royal Palace Hotel',3000)">Book Now</button>
+      <!-- Hotel 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Hotel Photo">
+        <div class="card-body">
+          <h3>Valley View Inn</h3>
+          <p>📍 Main Market, Gopeshwar</p>
+          <div class="owner-info">
+            👤 <strong>Owner:</strong> Suresh Rawat<br>
+            📞 <strong>Contact:</strong> +91 94120XXXXX
+          </div>
+          <div class="price">₹ 2,000 / night</div>
+          <div class="btn-group">
+            <a href="tel:9412000000" class="btn btn-call">📞 Call Owner</a>
+            <a href="https://maps.google.com/?q=Gopeshwar+Market" target="_blank" class="btn">📍 Map</a>
+          </div>
         </div>
-
-        <div class="hotel-card">
-            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Swimming Pool Hotel">
-            <h3>Green Valley Resort</h3>
-            <p>Location: Rishikesh</p>
-            <p>Price: ₹2000 / Night</p>
-            <button onclick="bookHotel('Green Valley Resort',2000)">Book Now</button>
-        </div>
+      </div>
 
     </div>
-</section>
 
-<section class="booking" id="booking">
-    <h2>Hotel Booking Form</h2>
+    <!-- TRADITIONAL FOOD MENU SECTION -->
+    <h2 class="section-title">🍛 Traditional Pahadi Food Menu</h2>
+    <div class="menu-box">
+      <div class="menu-item">
+        <span>Pahadi Special Thali (Mandwa Roti, Gahat Dal, Aalu Gutke)</span>
+        <strong>₹ 250</strong>
+      </div>
+      <div class="menu-item">
+        <span>Local Arsa & Kafuli Combo</span>
+        <strong>₹ 150</strong>
+      </div>
+      <div class="menu-item">
+        <span>Pahadi Herbal Tea & Organic Snacks</span>
+        <strong>₹ 60</strong>
+      </div>
+    </div>
 
-    <form id="bookingForm">
-        <input type="text" id="name" placeholder="Enter Your Name" required>
-        <input type="email" id="email" placeholder="Enter Your Email" required>
+    <!-- WHATSAPP BOOKING FORM SECTION -->
+    <h2 class="section-title">📝 Quick Room Booking (via WhatsApp)</h2>
+    <div class="form-box">
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label>Full Name (पूरा नाम)</label>
+          <input type="text" id="fname" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number (मोबाइल नंबर)</label>
+          <input type="tel" id="fphone" placeholder="Enter your mobile number" required>
+        </div>
+        <div class="form-group">
+          <label>Government ID / Aadhaar (आईडी नंबर)</label>
+          <input type="text" id="fid" placeholder="Enter Aadhaar or ID Number" required>
+        </div>
+        <div class="form-group">
+          <label>Select Homestay (होटल चुनें)</label>
+          <select id="fhotel">
+            <option value="Pahadi Wooden Homestay">Pahadi Wooden Homestay (₹1,500)</option>
+            <option value="Valley View Inn">Valley View Inn (₹2,000)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-whatsapp">💬 Send Booking via WhatsApp</button>
+      </form>
+    </div>
 
-        <input type="text" id="hotel" placeholder="Hotel Name" readonly required>
+  </div>
 
-        <label>Check-in Date</label>
-        <input type="date" id="checkin" required>
+  <script>
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('fname').value;
+      const phone = document.getElementById('fphone').value;
+      const idNum = document.getElementById('fid').value;
+      const hotel = document.getElementById('fhotel').value;
 
-        <label>Check-out Date</label>
-        <input type="date" id="checkout" required>
+      // होटल वाले का व्हाट्सएप नंबर यहाँ सेट है (इसे अपने हिसाब से बदल सकता है)
+      const ownerWhatsAppNumber = "919837000000"; 
 
-        <input type="number" id="price" placeholder="Price Per Night" readonly>
+      const message = `Hello, I want to book a room!%0a%0a*Hotel Name:* ${hotel}%0a*Guest Name:* ${name}%0a*Phone Number:* ${phone}%0a*Aadhaar/ID:* ${idNum}`;
 
-        <button type="submit">Confirm Booking</button>
-    </form>
-
-    <div id="result"></div>
-</section>
-
-<footer id="contact">
-    <h3>StayEasy 🏨</h3>
-    <p>Contact: stayeasy@example.com</p>
-    <p>© 2026 StayEasy. All Rights Reserved.</p>
-</footer>
-
-<script src="script.js"></script>
+      const whatsappURL = `https://wa.me/${ownerWhatsAppNumber}?text=${message}`;
+      window.open(whatsappURL, '_blank');
+    }
+  </script>
 
 </body>
 </html>
