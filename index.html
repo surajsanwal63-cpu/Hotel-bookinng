@@ -28,39 +28,35 @@
     .container { max-width: 950px; margin: 20px auto; padding: 0 15px; }
     .section-title { color: #073763; border-bottom: 2px solid #1ea7fd; padding-bottom: 8px; margin-top: 30px; font-size: 1.3rem; }
     
+    /* Hotel Cards Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px; }
-    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: relative; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-3px); }
-    
-    .card-img { width: 100%; height: 190px; object-fit: cover; background: #e2e8f0; cursor: pointer; }
-    
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: relative; }
+    .card-img { width: 100%; height: 180px; object-fit: cover; }
     .card-body { padding: 15px; }
-    .card-body h3 { margin: 0 0 5px; color: #0f172a; font-size: 1.15rem; cursor: pointer; }
-    .card-body h3:hover { color: #1ea7fd; }
+    .card-body h3 { margin: 0 0 5px; color: #0f172a; font-size: 1.15rem; }
     .card-body p { margin: 0 0 10px; color: #64748b; font-size: 0.85rem; }
     
-    .owner-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; cursor: pointer; }
-    .owner-pic { width: 45px; height: 45px; min-width: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #1ea7fd; background: #e2e8f0; }
+    .owner-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+    .owner-pic { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #1ea7fd; }
     .owner-details { font-size: 0.85rem; color: #334155; }
     
     .price { color: #10b981; font-weight: bold; font-size: 1.1rem; margin-bottom: 12px; }
-    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn { flex: 1; text-align: center; background: #1ea7fd; color: white; padding: 9px 6px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.82rem; border: none; cursor: pointer; }
+    .btn-group { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; background: #1ea7fd; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; border: none; cursor: pointer; }
     .btn:hover { background: #0284c7; }
     .btn-call { background: #10b981; }
     .btn-call:hover { background: #059669; }
-    .btn-info { background: #073763; }
-    .btn-info:hover { background: #0f172a; }
-    
-    .admin-card-actions { display: none; gap: 6px; margin-top: 8px; }
-    .btn-edit { flex: 1; background: #f59e0b; color: white; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: bold; }
-    .btn-del { flex: 1; background: #ef4444; color: white; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: bold; }
+    .btn-pdf { background: #ef4444; color: white; display: block; text-align: center; padding: 8px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 8px; }
+    .btn-pdf:hover { background: #dc2626; }
+    .btn-del { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; width: 100%; display: none; }
 
+    /* Food Menu Box */
     .menu-box { background: #fff; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 15px; }
     .menu-item { padding: 12px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
     .menu-item:last-child { border-bottom: none; }
     .menu-item strong { color: #c86428; font-size: 1.05rem; }
 
+    /* Booking Form Box */
     .form-box { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 20px; margin-bottom: 40px; }
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; color: #334155; }
@@ -72,55 +68,15 @@
     #adminPanel { display: none; background: #1e293b; color: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 2px solid #38bdf8; }
     #adminPanel h2 { margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 10px; }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    #adminPanel input, #adminPanel textarea { background: #0f172a; color: white; border: 1px solid #475569; padding: 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-family: inherit; }
+    #adminPanel input { background: #0f172a; color: white; border: 1px solid #475569; padding: 9px; border-radius: 6px; width: 100%; box-sizing: border-box; }
     #adminPanel label { font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 4px; }
     .admin-btn { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; margin-top: 10px; width: 100%; }
     .close-admin { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; font-weight: bold; }
-
-    /* TOURIST DETAIL POPUP MODAL */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.75);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-      box-sizing: border-box;
-    }
-    .modal-content {
-      background: #fff;
-      max-width: 520px;
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-    }
-    .modal-close {
-      position: absolute;
-      top: 12px; right: 12px;
-      background: rgba(0,0,0,0.65);
-      color: white;
-      border: none;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .modal-banner { width: 100%; height: 220px; object-fit: cover; }
-    .modal-body { padding: 20px; }
-    .modal-body h2 { margin: 0 0 5px; color: #073763; }
-    .modal-badge { display: inline-block; background: #e0f2fe; color: #0284c7; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 12px; }
-    .modal-desc { background: #f8fafc; padding: 12px; border-radius: 8px; border-left: 4px solid #1ea7fd; font-size: 0.92rem; line-height: 1.5; color: #334155; margin-bottom: 15px; white-space: pre-line; }
   </style>
 </head>
 <body>
 
-  <!-- HEADER WITH SECRET DOT AT TOP-RIGHT CORNER -->
+  <!-- HEADER WITH SECRET DOT -->
   <header>
     <button class="secret-dot" onclick="openAdminPrompt()" title="Admin">•</button>
     <h1>🏔️ Joshimath & Dumak Stays & Dine</h1>
@@ -132,10 +88,9 @@
     <!-- SECRET ADMIN PANEL -->
     <div id="adminPanel">
       <button class="close-admin" onclick="closeAdmin()">✖ Close Admin</button>
-      <h2 id="adminFormTitle">🔐 Suraj's Private Admin Dashboard</h2>
+      <h2>🔐 Suraj's Private Admin Dashboard</h2>
       
-      <h3 style="color: #cbd5e1; font-size: 1rem;">1. Add / Update Homestay ID & Full Details</h3>
-      <input type="hidden" id="editIndex" value="-1">
+      <h3 style="color: #cbd5e1; font-size: 1rem;">1. Add New Homestay / Hotel</h3>
       <div class="admin-grid">
         <div>
           <label>Hotel / Homestay Name</label>
@@ -162,19 +117,19 @@
           <input type="text" id="aMap" placeholder="Paste Google Map URL">
         </div>
         <div>
-          <label>Homestay Photo (Upload from Device)</label>
+          <label>Homestay Photo</label>
           <input type="file" id="aHotelImg" accept="image/*">
         </div>
         <div>
-          <label>Owner Photo (Upload from Device)</label>
+          <label>Owner Photo</label>
           <input type="file" id="aOwnerImg" accept="image/*">
         </div>
+        <div>
+          <label>Hotel / Room PDF (Optional)</label>
+          <input type="file" id="aPdf" accept="application/pdf">
+        </div>
       </div>
-      <div style="margin-top: 12px;">
-        <label>Full Details / Facilities / About Homestay (टूरिस्ट के लिए पूरी जानकारी)</label>
-        <textarea id="aDetails" rows="3" placeholder="उदाहरण: 4 साफ-सुथरे कमरे, गरम पानी, घर का शुद्ध पहाड़ी खाना, पार्किंग सुविधा और रुद्रनाथ ट्रैक का सीधा रास्ता उपलब्ध है।"></textarea>
-      </div>
-      <button class="admin-btn" id="saveHotelBtn" onclick="saveHotel()">➕ Save Homestay ID to Website</button>
+      <button class="admin-btn" onclick="addHotel()">➕ Add Hotel to Website</button>
 
       <hr style="border-color: #334155; margin: 20px 0;">
 
@@ -193,7 +148,7 @@
     </div>
 
     <!-- HOMESTAYS & HOTELS SECTION -->
-    <h2 class="section-title">🏡 Verified Homestays & Hotels (क्लिक करके पूरी जानकारी देखें)</h2>
+    <h2 class="section-title">🏡 Verified Homestays & Hotels</h2>
     <div class="grid" id="hotelGrid"></div>
 
     <!-- TRADITIONAL FOOD MENU SECTION -->
@@ -213,8 +168,8 @@
           <input type="tel" id="fphone" placeholder="Enter your mobile number" required>
         </div>
         <div class="form-group">
-          <label>Government ID / Identification Number (आईडी नंबर)</label>
-          <input type="text" id="fid" placeholder="Enter ID Number" required>
+          <label>Government ID / Aadhaar (आईडी नंबर)</label>
+          <input type="text" id="fid" placeholder="Enter Aadhaar or ID Number" required>
         </div>
         <div class="form-group">
           <label>Select Homestay (होटल चुनें - बुकिंग सीधे होटल वाले के WhatsApp पर जाएगी)</label>
@@ -226,36 +181,6 @@
 
   </div>
 
-  <!-- TOURIST POPUP MODAL (पूरी जानकारी देखने के लिए) -->
-  <div class="modal-overlay" id="detailModal" onclick="closeModalOutside(event)">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeDetailModal()">✖</button>
-      <img id="mHotelImg" class="modal-banner" src="" alt="Hotel">
-      <div class="modal-body">
-        <span class="modal-badge" id="mLocation">📍 Location</span>
-        <h2 id="mHotelName">Hotel Name</h2>
-        <div class="price" id="mPrice">₹ 1500 / night</div>
-        
-        <div class="owner-box" style="cursor: default;">
-          <img id="mOwnerImg" class="owner-pic" src="" alt="Owner">
-          <div class="owner-details">
-            <strong>Owner Name:</strong> <span id="mOwnerName"></span><br>
-            <strong>Direct Contact:</strong> <span id="mOwnerPhone"></span>
-          </div>
-        </div>
-
-        <h4 style="margin: 10px 0 6px; color: #0f172a;">📋 Full Details & Facilities:</h4>
-        <div class="modal-desc" id="mDetails"></div>
-
-        <div class="btn-group">
-          <a id="mCallBtn" href="#" class="btn btn-call">📞 Call Now</a>
-          <a id="mMapBtn" href="#" target="_blank" class="btn">📍 View Map</a>
-          <button id="mBookBtn" class="btn" style="background: #25d366;">💬 Select for Booking</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     const defaultHotels = [
       {
@@ -263,22 +188,22 @@
         location: "Dumak Village, Joshimath",
         price: "1500",
         owner: "Ramesh Singh",
-        phone: "919837000000",
+        phone: "9837000000",
         map: "https://maps.google.com/?q=Dumak+Joshimath",
-        details: "• 4 साफ-सुथरे लकड़ी के कमरे (Himalayan View)\n• 24 घंटे गर्म पानी और बिजली की सुविधा\n• घर का शुद्ध पहाड़ी भोजन (मंडुआ रोटी, गहत दाल)\n• रुद्रनाथ और कल्पेश्वर ट्रैक के लिए गाइड की सुविधा उपलब्ध।",
         hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
-        ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+        ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        pdf: ""
       },
       {
         name: "Joshimath Valley View Inn",
         location: "Main Market, Joshimath",
         price: "2000",
         owner: "Suresh Rawat",
-        phone: "919412000000",
+        phone: "9412000000",
         map: "https://maps.google.com/?q=Joshimath",
-        details: "• मेन मार्केट के पास शांत और सुरक्षित लोकेशन\n• अटैच बाथरूम, गीजर और फ्री Wi-Fi\n• गाड़ियों के लिए सुरक्षित पार्किंग सुविधा\n• औली (Auli) रोपवे से मात्र 10 मिनट की दूरी।",
         hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
-        ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
+        ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+        pdf: ""
       }
     ];
 
@@ -288,8 +213,8 @@
       { dish: "Pahadi Herbal Tea & Organic Snacks", price: "60" }
     ];
 
-    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v9')) || defaultHotels;
-    let foods = JSON.parse(localStorage.getItem('suraj_food_v9')) || defaultFood;
+    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v10')) || defaultHotels;
+    let foods = JSON.parse(localStorage.getItem('suraj_food_v10')) || defaultFood;
     let isAdmin = false;
 
     function openAdminPrompt() {
@@ -297,7 +222,6 @@
       if (pass === "suraj123") {
         isAdmin = true;
         document.getElementById('adminPanel').style.display = 'block';
-        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
         renderAll();
       } else if (pass !== null) {
         alert("Wrong Passcode!");
@@ -306,15 +230,8 @@
 
     function closeAdmin() {
       isAdmin = false;
-      resetAdminForm();
       document.getElementById('adminPanel').style.display = 'none';
       renderAll();
-    }
-
-    function resetAdminForm() {
-      document.getElementById('editIndex').value = "-1";
-      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg', 'aDetails'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('saveHotelBtn').innerText = "➕ Save Homestay ID to Website";
     }
 
     function getBase64(file) {
@@ -326,15 +243,13 @@
       });
     }
 
-    async function saveHotel() {
-      const editIndex = parseInt(document.getElementById('editIndex').value);
+    async function addHotel() {
       const name = document.getElementById('aHotelName').value.trim();
       const location = document.getElementById('aLocation').value.trim();
       const price = document.getElementById('aPrice').value.trim();
       const owner = document.getElementById('aOwnerName').value.trim();
       let phone = document.getElementById('aPhone').value.trim().replace(/\D/g, '');
       const mapInput = document.getElementById('aMap').value.trim();
-      const detailsInput = document.getElementById('aDetails').value.trim();
 
       if (!name || !location || !price || !owner || !phone) {
         alert("Please fill all main details!");
@@ -346,51 +261,25 @@
 
       const hotelFile = document.getElementById('aHotelImg').files[0];
       const ownerFile = document.getElementById('aOwnerImg').files[0];
+      const pdfFile = document.getElementById('aPdf').files[0];
 
-      const existing = editIndex >= 0 ? hotels[editIndex] : null;
-      const hotelImg = await getBase64(hotelFile) || (existing ? existing.hotelImg : "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80");
-      const ownerImg = await getBase64(ownerFile) || (existing ? existing.ownerImg : "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80");
+      const hotelImg = await getBase64(hotelFile) || "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80";
+      const ownerImg = await getBase64(ownerFile) || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80";
+      const pdf = await getBase64(pdfFile) || "";
       const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
-      const details = detailsInput || "साफ-सुथरे कमरे, पहाड़ी व्यू और घर जैसा शुद्ध भोजन उपलब्ध है। अधिक जानकारी के लिए सीधे ओनर से संपर्क करें।";
 
-      const hotelData = { name, location, price, owner, phone, hotelImg, ownerImg, map, details };
-
-      if (editIndex >= 0) {
-        hotels[editIndex] = hotelData;
-        alert("✅ Homestay Details Updated!");
-      } else {
-        hotels.push(hotelData);
-        alert("✅ New Homestay ID Created!");
-      }
-
-      localStorage.setItem('suraj_portal_v9', JSON.stringify(hotels));
-      resetAdminForm();
+      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg, pdf });
+      localStorage.setItem('suraj_portal_v10', JSON.stringify(hotels));
+      
+      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg', 'aPdf'].forEach(id => document.getElementById(id).value = '');
       renderAll();
-    }
-
-    function editHotel(index) {
-      const h = hotels[index];
-      document.getElementById('editIndex').value = index;
-      document.getElementById('aHotelName').value = h.name;
-      document.getElementById('aLocation').value = h.location;
-      document.getElementById('aPrice').value = h.price;
-      document.getElementById('aOwnerName').value = h.owner;
-      
-      let rawPhone = h.phone;
-      if (rawPhone.startsWith('91') && rawPhone.length > 10) rawPhone = rawPhone.slice(2);
-      document.getElementById('aPhone').value = rawPhone;
-      
-      document.getElementById('aMap').value = h.map;
-      document.getElementById('aDetails').value = h.details || "";
-      document.getElementById('saveHotelBtn').innerText = "💾 Update Homestay Details";
-      document.getElementById('adminPanel').style.display = 'block';
-      document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      alert("✅ New Homestay Added!");
     }
 
     function deleteHotel(index) {
       if (confirm("Delete this homestay?")) {
         hotels.splice(index, 1);
-        localStorage.setItem('suraj_portal_v9', JSON.stringify(hotels));
+        localStorage.setItem('suraj_portal_v10', JSON.stringify(hotels));
         renderAll();
       }
     }
@@ -400,7 +289,7 @@
       const price = document.getElementById('aDishPrice').value.trim();
       if (!dish || !price) { alert("Enter dish name and price!"); return; }
       foods.push({ dish, price });
-      localStorage.setItem('suraj_food_v9', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v10', JSON.stringify(foods));
       document.getElementById('aDishName').value = '';
       document.getElementById('aDishPrice').value = '';
       renderAll();
@@ -408,23 +297,86 @@
 
     function deleteFood(index) {
       foods.splice(index, 1);
-      localStorage.setItem('suraj_food_v9', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v10', JSON.stringify(foods));
       renderAll();
     }
 
-    function openDetailModal(index) {
-      const h = hotels[index];
-      let rawPhone = h.phone;
-      if (rawPhone.startsWith('91') && rawPhone.length > 10) rawPhone = rawPhone.slice(2);
-      const displayPhone = "+91 " + rawPhone;
+    function renderAll() {
+      const grid = document.getElementById('hotelGrid');
+      const select = document.getElementById('fhotel');
+      grid.innerHTML = '';
+      select.innerHTML = '';
 
-      document.getElementById('mHotelImg').src = h.hotelImg;
-      document.getElementById('mLocation').innerText = "📍 " + h.location;
-      document.getElementById('mHotelName').innerText = h.name;
-      document.getElementById('mPrice').innerText = "₹ " + h.price + " / night";
-      document.getElementById('mOwnerImg').src = h.ownerImg;
-      document.getElementById('mOwnerName').innerText = h.owner;
-      document.getElementById('mOwnerPhone'
+      hotels.forEach((h, index) => {
+        let rawPhone = h.phone;
+        if (rawPhone.startsWith('91') && rawPhone.length > 10) {
+          rawPhone = rawPhone.slice(2);
+        }
+        const displayPhone = "+91 " + rawPhone;
+
+        let pdfButton = h.pdf ? `<a href="${h.pdf}" target="_blank" class="btn-pdf">📄 View PDF Brochure</a>` : '';
+
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${h.hotelImg}" class="card-img" alt="Homestay">
+            <div class="card-body">
+              <h3>${h.name}</h3>
+              <p>📍 ${h.location}</p>
+              <div class="owner-box">
+                <img src="${h.ownerImg}" class="owner-pic" alt="Owner">
+                <div class="owner-details">
+                  <strong>Owner:</strong> ${h.owner}<br>
+                  <strong>Contact:</strong> ${displayPhone}
+                </div>
+              </div>
+              <div class="price">₹ ${h.price} / night</div>
+              <div class="btn-group">
+                <a href="tel:+${h.phone}" class="btn btn-call">📞 Call Owner</a>
+                <a href="${h.map}" target="_blank" class="btn">📍 Map</a>
+              </div>
+              ${pdfButton}
+              <button class="btn-del" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deleteHotel(${index})">🗑️ Delete Hotel</button>
+            </div>
+          </div>
+        `;
+        select.innerHTML += `<option value="${index}">${h.name} (₹${h.price}) - Owner: ${h.owner}</option>`;
+      });
+
+      const menuBox = document.getElementById('foodMenuBox');
+      menuBox.innerHTML = '';
+      foods.forEach((f, index) => {
+        menuBox.innerHTML += `
+          <div class="menu-item">
+            <span>${f.dish}</span>
+            <div>
+              <strong>₹ ${f.price}</strong>
+              ${isAdmin ? `<button style="margin-left:10px; background:#ef4444; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="deleteFood(${index})">✖</button>` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('fname').value;
+      const phone = document.getElementById('fphone').value;
+      const idNum = document.getElementById('fid').value;
+      const hotelIndex = document.getElementById('fhotel').value;
+      
+      const selectedHotel = hotels[hotelIndex];
+      const ownerWhatsApp = selectedHotel.phone;
+
+      const message = `Hello ${selectedHotel.owner}, I want to book a room!%0a%0a*Hotel:* ${selectedHotel.name}%0a*Guest Name:* ${name}%0a*Phone:* ${phone}%0a*ID Number:* ${idNum}`;
+
+      window.open(`https://wa.me/${ownerWhatsApp}?text=${message}`, '_blank');
+    }
+
+    renderAll();
+  </script>
+
+</body>
+</html>
 
 
 
