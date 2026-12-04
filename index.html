@@ -6,22 +6,21 @@
   <title>Joshimath & Dumak Homestay & Food Portal</title>
   <style>
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #333; }
-    
-    /* HEADER WITH SECRET DOT */
     header { background: #073763; color: white; padding: 25px 20px; text-align: center; position: relative; }
     header h1 { margin: 0; font-size: 1.8rem; }
     header p { margin: 5px 0 0; color: #cbd5e1; font-size: 0.95rem; }
     
+    /* सीक्रेट डॉट (ऊपरी दाएं कोने में) */
     .secret-dot {
       position: absolute;
       top: 10px;
       right: 12px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.15);
       border: none;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -46,8 +45,6 @@
     .btn:hover { background: #0284c7; }
     .btn-call { background: #10b981; }
     .btn-call:hover { background: #059669; }
-    .btn-pdf { background: #ef4444; color: white; display: block; text-align: center; padding: 8px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 8px; }
-    .btn-pdf:hover { background: #dc2626; }
     .btn-del { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; width: 100%; display: none; }
 
     /* Food Menu Box */
@@ -76,7 +73,7 @@
 </head>
 <body>
 
-  <!-- HEADER WITH SECRET DOT -->
+  <!-- HEADER -->
   <header>
     <button class="secret-dot" onclick="openAdminPrompt()" title="Admin">•</button>
     <h1>🏔️ Joshimath & Dumak Stays & Dine</h1>
@@ -110,23 +107,19 @@
         </div>
         <div>
           <label>Owner Phone Number (10 digits)</label>
-          <input type="text" id="aPhone" placeholder="e.g. 6398655543">
+          <input type="text" id="aPhone" placeholder="e.g. 9837000000">
         </div>
         <div>
           <label>Google Map Link (Optional)</label>
           <input type="text" id="aMap" placeholder="Paste Google Map URL">
         </div>
         <div>
-          <label>Homestay Photo</label>
+          <label>Homestay Photo (Upload from Device)</label>
           <input type="file" id="aHotelImg" accept="image/*">
         </div>
         <div>
-          <label>Owner Photo</label>
+          <label>Owner Photo (Upload from Device)</label>
           <input type="file" id="aOwnerImg" accept="image/*">
-        </div>
-        <div>
-          <label>Hotel / Room PDF (Optional)</label>
-          <input type="file" id="aPdf" accept="application/pdf">
         </div>
       </div>
       <button class="admin-btn" onclick="addHotel()">➕ Add Hotel to Website</button>
@@ -191,8 +184,7 @@
         phone: "9837000000",
         map: "https://maps.google.com/?q=Dumak+Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
-        ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-        pdf: ""
+        ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
       },
       {
         name: "Joshimath Valley View Inn",
@@ -202,8 +194,7 @@
         phone: "9412000000",
         map: "https://maps.google.com/?q=Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
-        ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
-        pdf: ""
+        ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
       }
     ];
 
@@ -213,8 +204,8 @@
       { dish: "Pahadi Herbal Tea & Organic Snacks", price: "60" }
     ];
 
-    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v10')) || defaultHotels;
-    let foods = JSON.parse(localStorage.getItem('suraj_food_v10')) || defaultFood;
+    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v11')) || defaultHotels;
+    let foods = JSON.parse(localStorage.getItem('suraj_food_v11')) || defaultFood;
     let isAdmin = false;
 
     function openAdminPrompt() {
@@ -261,17 +252,15 @@
 
       const hotelFile = document.getElementById('aHotelImg').files[0];
       const ownerFile = document.getElementById('aOwnerImg').files[0];
-      const pdfFile = document.getElementById('aPdf').files[0];
 
       const hotelImg = await getBase64(hotelFile) || "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80";
       const ownerImg = await getBase64(ownerFile) || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80";
-      const pdf = await getBase64(pdfFile) || "";
       const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
 
-      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg, pdf });
-      localStorage.setItem('suraj_portal_v10', JSON.stringify(hotels));
+      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg });
+      localStorage.setItem('suraj_portal_v11', JSON.stringify(hotels));
       
-      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg', 'aPdf'].forEach(id => document.getElementById(id).value = '');
+      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg'].forEach(id => document.getElementById(id).value = '');
       renderAll();
       alert("✅ New Homestay Added!");
     }
@@ -279,7 +268,7 @@
     function deleteHotel(index) {
       if (confirm("Delete this homestay?")) {
         hotels.splice(index, 1);
-        localStorage.setItem('suraj_portal_v10', JSON.stringify(hotels));
+        localStorage.setItem('suraj_portal_v11', JSON.stringify(hotels));
         renderAll();
       }
     }
@@ -289,7 +278,7 @@
       const price = document.getElementById('aDishPrice').value.trim();
       if (!dish || !price) { alert("Enter dish name and price!"); return; }
       foods.push({ dish, price });
-      localStorage.setItem('suraj_food_v10', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v11', JSON.stringify(foods));
       document.getElementById('aDishName').value = '';
       document.getElementById('aDishPrice').value = '';
       renderAll();
@@ -297,7 +286,7 @@
 
     function deleteFood(index) {
       foods.splice(index, 1);
-      localStorage.setItem('suraj_food_v10', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v11', JSON.stringify(foods));
       renderAll();
     }
 
@@ -313,8 +302,6 @@
           rawPhone = rawPhone.slice(2);
         }
         const displayPhone = "+91 " + rawPhone;
-
-        let pdfButton = h.pdf ? `<a href="${h.pdf}" target="_blank" class="btn-pdf">📄 View PDF Brochure</a>` : '';
 
         grid.innerHTML += `
           <div class="card">
@@ -334,7 +321,6 @@
                 <a href="tel:+${h.phone}" class="btn btn-call">📞 Call Owner</a>
                 <a href="${h.map}" target="_blank" class="btn">📍 Map</a>
               </div>
-              ${pdfButton}
               <button class="btn-del" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deleteHotel(${index})">🗑️ Delete Hotel</button>
             </div>
           </div>
