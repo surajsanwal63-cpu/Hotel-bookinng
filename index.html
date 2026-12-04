@@ -10,7 +10,7 @@
     header h1 { margin: 0; font-size: 1.8rem; }
     header p { margin: 5px 0 0; color: #cbd5e1; font-size: 0.95rem; }
     
-    /* सीक्रेट डॉट (ऊपरी दाएं कोने में) */
+    /* सीक्रेट डॉट (ऊपरी दाएं कोने में - सिर्फ तेरे लिए) */
     .secret-dot {
       position: absolute;
       top: 10px;
@@ -18,9 +18,9 @@
       width: 24px;
       height: 24px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.12);
       border: none;
-      font-size: 16px;
+      font-size: 14px;
       cursor: pointer;
     }
 
@@ -45,7 +45,7 @@
     .btn:hover { background: #0284c7; }
     .btn-call { background: #10b981; }
     .btn-call:hover { background: #059669; }
-    .btn-del { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; width: 100%; display: none; }
+    .btn-del { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; margin-top: 8px; width: 100%; display: none; }
 
     /* Food Menu Box */
     .menu-box { background: #fff; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 15px; }
@@ -73,7 +73,7 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER (ऊपरी दाएं कोने पर '•' दबाकर पासवर्ड suraj123 डाल) -->
   <header>
     <button class="secret-dot" onclick="openAdminPrompt()" title="Admin">•</button>
     <h1>🏔️ Joshimath & Dumak Stays & Dine</h1>
@@ -99,15 +99,15 @@
         </div>
         <div>
           <label>Room Rate (₹ per night)</label>
-          <input type="text" id="aPrice" placeholder="e.g. 1500">
+          <input type="text" id="aPrice" placeholder="e.g. 1,500">
         </div>
         <div>
           <label>Owner Name</label>
           <input type="text" id="aOwnerName" placeholder="e.g. Mohan Singh">
         </div>
         <div>
-          <label>Owner Phone Number (10 digits)</label>
-          <input type="text" id="aPhone" placeholder="e.g. 9837000000">
+          <label>Owner Phone & WhatsApp (with 91)</label>
+          <input type="text" id="aPhone" placeholder="e.g. 919837000000">
         </div>
         <div>
           <label>Google Map Link (Optional)</label>
@@ -179,9 +179,9 @@
       {
         name: "Dumak Himalayan Homestay",
         location: "Dumak Village, Joshimath",
-        price: "1500",
+        price: "1,500",
         owner: "Ramesh Singh",
-        phone: "9837000000",
+        phone: "919837000000",
         map: "https://maps.google.com/?q=Dumak+Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
@@ -189,9 +189,9 @@
       {
         name: "Joshimath Valley View Inn",
         location: "Main Market, Joshimath",
-        price: "2000",
+        price: "2,000",
         owner: "Suresh Rawat",
-        phone: "9412000000",
+        phone: "919412000000",
         map: "https://maps.google.com/?q=Joshimath",
         hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
@@ -204,8 +204,8 @@
       { dish: "Pahadi Herbal Tea & Organic Snacks", price: "60" }
     ];
 
-    let hotels = JSON.parse(localStorage.getItem('suraj_portal_v11')) || defaultHotels;
-    let foods = JSON.parse(localStorage.getItem('suraj_food_v11')) || defaultFood;
+    let hotels = JSON.parse(localStorage.getItem('suraj_hotels_jd')) || defaultHotels;
+    let foods = JSON.parse(localStorage.getItem('suraj_foods_jd')) || defaultFood;
     let isAdmin = false;
 
     function openAdminPrompt() {
@@ -246,9 +246,7 @@
         alert("Please fill all main details!");
         return;
       }
-      if (phone.length === 10) {
-        phone = "91" + phone;
-      }
+      if (phone.length === 10) phone = "91" + phone;
 
       const hotelFile = document.getElementById('aHotelImg').files[0];
       const ownerFile = document.getElementById('aOwnerImg').files[0];
@@ -258,7 +256,7 @@
       const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
 
       hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg });
-      localStorage.setItem('suraj_portal_v11', JSON.stringify(hotels));
+      localStorage.setItem('suraj_hotels_jd', JSON.stringify(hotels));
       
       ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg'].forEach(id => document.getElementById(id).value = '');
       renderAll();
@@ -268,7 +266,7 @@
     function deleteHotel(index) {
       if (confirm("Delete this homestay?")) {
         hotels.splice(index, 1);
-        localStorage.setItem('suraj_portal_v11', JSON.stringify(hotels));
+        localStorage.setItem('suraj_hotels_jd', JSON.stringify(hotels));
         renderAll();
       }
     }
@@ -278,7 +276,7 @@
       const price = document.getElementById('aDishPrice').value.trim();
       if (!dish || !price) { alert("Enter dish name and price!"); return; }
       foods.push({ dish, price });
-      localStorage.setItem('suraj_food_v11', JSON.stringify(foods));
+      localStorage.setItem('suraj_foods_jd', JSON.stringify(foods));
       document.getElementById('aDishName').value = '';
       document.getElementById('aDishPrice').value = '';
       renderAll();
@@ -286,7 +284,7 @@
 
     function deleteFood(index) {
       foods.splice(index, 1);
-      localStorage.setItem('suraj_food_v11', JSON.stringify(foods));
+      localStorage.setItem('suraj_foods_jd', JSON.stringify(foods));
       renderAll();
     }
 
@@ -297,12 +295,7 @@
       select.innerHTML = '';
 
       hotels.forEach((h, index) => {
-        let rawPhone = h.phone;
-        if (rawPhone.startsWith('91') && rawPhone.length > 10) {
-          rawPhone = rawPhone.slice(2);
-        }
-        const displayPhone = "+91 " + rawPhone;
-
+        const displayPhone = h.phone.startsWith('91') ? '+' + h.phone.slice(0,2) + ' ' + h.phone.slice(2) : h.phone;
         grid.innerHTML += `
           <div class="card">
             <img src="${h.hotelImg}" class="card-img" alt="Homestay">
