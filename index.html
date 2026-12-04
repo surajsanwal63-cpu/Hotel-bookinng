@@ -16,10 +16,10 @@
       position: absolute;
       top: 10px;
       right: 12px;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       background: transparent;
-      color: rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.3);
       border: none;
       font-size: 18px;
       cursor: pointer;
@@ -31,22 +31,23 @@
     /* Hotel Cards Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 15px; }
     .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); position: relative; }
-    .card-img { width: 100%; height: 180px; object-fit: cover; }
+    .card-img { width: 100%; height: 180px; object-fit: cover; cursor: pointer; }
     .card-body { padding: 15px; }
-    .card-body h3 { margin: 0 0 5px; color: #0f172a; font-size: 1.15rem; }
+    .card-body h3 { margin: 0 0 5px; color: #0f172a; font-size: 1.15rem; cursor: pointer; }
+    .card-body h3:hover { color: #1ea7fd; }
     .card-body p { margin: 0 0 10px; color: #64748b; font-size: 0.85rem; }
     
-    .owner-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-    .owner-pic { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #1ea7fd; }
+    .owner-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; cursor: pointer; }
+    .owner-pic { width: 42px; height: 42px; min-width: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #1ea7fd; }
     .owner-details { font-size: 0.85rem; color: #334155; }
     
     .price { color: #10b981; font-weight: bold; font-size: 1.1rem; margin-bottom: 12px; }
-    .btn-group { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; background: #1ea7fd; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; border: none; cursor: pointer; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { flex: 1; text-align: center; background: #1ea7fd; color: white; padding: 10px 6px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.82rem; border: none; cursor: pointer; }
     .btn:hover { background: #0284c7; }
-    .btn-call { background: #10b981; }
-    .btn-call:hover { background: #059669; }
-    .btn-del { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; width: 100%; display: none; }
+    .btn-pay { background: #8b5cf6; }
+    .btn-pay:hover { background: #7c3aed; }
+    .btn-del { background: #ef4444; color: white; border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; margin-top: 8px; width: 100%; display: none; }
 
     /* Food Menu Box */
     .menu-box { background: #fff; padding: 15px 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 15px; }
@@ -66,10 +67,50 @@
     #adminPanel { display: none; background: #1e293b; color: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 2px solid #38bdf8; }
     #adminPanel h2 { margin-top: 0; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 10px; }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    #adminPanel input { background: #0f172a; color: white; border: 1px solid #475569; padding: 9px; border-radius: 6px; width: 100%; box-sizing: border-box; }
+    #adminPanel input, #adminPanel textarea { background: #0f172a; color: white; border: 1px solid #475569; padding: 9px; border-radius: 6px; width: 100%; box-sizing: border-box; font-family: inherit; }
     #adminPanel label { font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 4px; }
     .admin-btn { background: #38bdf8; color: #0f172a; font-weight: bold; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; margin-top: 10px; width: 100%; }
     .close-admin { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; font-weight: bold; }
+
+    /* TOURIST DETAIL POPUP MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .modal-content {
+      background: #fff;
+      max-width: 520px;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .modal-banner { width: 100%; height: 220px; object-fit: cover; }
+    .modal-body { padding: 20px; }
+    .modal-body h2 { margin: 0 0 5px; color: #073763; }
+    .modal-badge { display: inline-block; background: #e0f2fe; color: #0284c7; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 12px; }
+    .modal-desc { background: #f8fafc; padding: 12px; border-radius: 8px; border-left: 4px solid #1ea7fd; font-size: 0.92rem; line-height: 1.5; color: #334155; margin-bottom: 15px; white-space: pre-line; }
   </style>
 </head>
 <body>
@@ -123,6 +164,10 @@
           <input type="file" id="aOwnerImg" accept="image/*">
         </div>
       </div>
+      <div style="margin-top: 12px;">
+        <label>Full Details / Owner Bio / Facilities (4-5 लाइनों में पूरी जानकारी)</label>
+        <textarea id="aDetails" rows="3" placeholder="उदाहरण: 1. ओनर रमेश सिंह पिछले 10 साल से होमस्टे चला रहे हैं।\n2. 4 साफ-सुथरे कमरे और गर्म पानी उपलब्ध।\n3. घर का शुद्ध पहाड़ी खाना।\n4. रुद्रनाथ ट्रैक का सीधा रास्ता।"></textarea>
+      </div>
       <button class="admin-btn" onclick="addHotel()">➕ Add Hotel to Website</button>
 
       <hr style="border-color: #334155; margin: 20px 0;">
@@ -142,7 +187,7 @@
     </div>
 
     <!-- HOMESTAYS & HOTELS SECTION -->
-    <h2 class="section-title">🏡 Verified Homestays & Hotels</h2>
+    <h2 class="section-title">🏡 Verified Homestays & Hotels (क्लिक करके पूरी जानकारी देखें)</h2>
     <div class="grid" id="hotelGrid"></div>
 
     <!-- TRADITIONAL FOOD MENU SECTION -->
@@ -175,6 +220,36 @@
 
   </div>
 
+  <!-- TOURIST DETAIL POPUP MODAL -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeDetailModal()">✖</button>
+      <img id="mHotelImg" class="modal-banner" src="" alt="Hotel">
+      <div class="modal-body">
+        <span class="modal-badge" id="mLocation">📍 Location</span>
+        <h2 id="mHotelName">Hotel Name</h2>
+        <div class="price" id="mPrice">₹ 1500 / night</div>
+        
+        <div class="owner-box" style="cursor: default;">
+          <img id="mOwnerImg" class="owner-pic" src="" alt="Owner">
+          <div class="owner-details">
+            <strong>Owner Name:</strong> <span id="mOwnerName"></span><br>
+            <strong>Contact:</strong> <span id="mOwnerPhone"></span>
+          </div>
+        </div>
+
+        <h4 style="margin: 10px 0 6px; color: #0f172a;">📋 Owner Bio & Full Details:</h4>
+        <div class="modal-desc" id="mDetails"></div>
+
+        <div class="btn-group">
+          <a id="mMapBtn" href="#" target="_blank" class="btn">📍 View Map</a>
+          <button id="mPayBtn" class="btn btn-pay">💳 Payment / QR</button>
+          <button id="mBookBtn" class="btn" style="background: #25d366;">💬 Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const defaultHotels = [
       {
@@ -184,6 +259,7 @@
         owner: "Ramesh Singh",
         phone: "9837000000",
         map: "https://maps.google.com/?q=Dumak+Joshimath",
+        details: "1. ओनर रमेश सिंह पिछले 12 वर्षों से स्थानीय आतिथ्य सेवा दे रहे हैं।\n2. 4 साफ-सुथरे लकड़ी के कमरे और 24 घंटे गर्म पानी की सुविधा।\n3. घर का शुद्ध पहाड़ी भोजन (मंडुआ रोटी, गहत दाल, स्थानीय मसाले)।\n4. रुद्रनाथ और कल्पेश्वर यात्रा के लिए उत्तम विश्राम स्थल।",
         hotelImg: "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
       },
@@ -194,6 +270,7 @@
         owner: "Suresh Rawat",
         phone: "9412000000",
         map: "https://maps.google.com/?q=Joshimath",
+        details: "1. ओनर सुरेश रावत पर्यटकों का स्वागत करने के लिए हमेशा तत्पर रहते हैं।\n2. मेन मार्केट के पास शांत वातावरण और शानदार वैली व्यू।\n3. अटैच बाथरूम, गीजर, वाई-फाई और पार्किंग उपलब्ध।\n4. औली रोपवे से मात्र 10 मिनट की दूरी पर स्थित।",
         hotelImg: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
         ownerImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
       }
@@ -209,14 +286,14 @@
     let foods = [];
 
     try {
-      const savedHotels = localStorage.getItem('suraj_portal_clean_v1');
+      const savedHotels = localStorage.getItem('suraj_portal_v14');
       hotels = savedHotels ? JSON.parse(savedHotels) : defaultHotels;
     } catch (e) {
       hotels = defaultHotels;
     }
 
     try {
-      const savedFoods = localStorage.getItem('suraj_food_clean_v1');
+      const savedFoods = localStorage.getItem('suraj_food_v14');
       foods = savedFoods ? JSON.parse(savedFoods) : defaultFood;
     } catch (e) {
       foods = defaultFood;
@@ -259,6 +336,7 @@
       const owner = document.getElementById('aOwnerName').value.trim();
       let phone = document.getElementById('aPhone').value.trim().replace(/\D/g, '');
       const mapInput = document.getElementById('aMap').value.trim();
+      const detailsInput = document.getElementById('aDetails').value.trim();
 
       if (!name || !location || !price || !owner || !phone) {
         alert("Please fill all main details!");
@@ -274,24 +352,25 @@
       const hotelImg = await getBase64(hotelFile) || "https://images.unsplash.com/photo-1586611292717-f828b1674083?auto=format&fit=crop&w=600&q=80";
       const ownerImg = await getBase64(ownerFile) || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80";
       const map = mapInput || `https://maps.google.com/?q=${encodeURIComponent(location)}`;
+      const details = detailsInput || `1. ओनर ${owner} द्वारा संचालित बेहतरीन होमस्टे।\n2. साफ-सुथरे कमरे और आरामदायक सुविधाएं।\n3. स्थानीय पहाड़ी भोजन की उत्तम व्यवस्था।\n4. पर्यटकों के लिए सुरक्षित और शांत वातावरण।`;
 
-      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg });
+      hotels.push({ name, location, price, owner, phone, map, hotelImg, ownerImg, details });
       
       try {
-        localStorage.setItem('suraj_portal_clean_v1', JSON.stringify(hotels));
+        localStorage.setItem('suraj_portal_v14', JSON.stringify(hotels));
       } catch (err) {
-        alert("Storage Error: Image size is too large.");
+        alert("Storage Warning: Image size is too large. Try a smaller image.");
       }
       
-      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg'].forEach(id => document.getElementById(id).value = '');
+      ['aHotelName', 'aLocation', 'aPrice', 'aOwnerName', 'aPhone', 'aMap', 'aHotelImg', 'aOwnerImg', 'aDetails'].forEach(id => document.getElementById(id).value = '');
       renderAll();
-      alert("✅ New Homestay Added!");
+      alert("✅ New Homestay Added Successfully!");
     }
 
     function deleteHotel(index) {
       if (confirm("Delete this homestay?")) {
         hotels.splice(index, 1);
-        localStorage.setItem('suraj_portal_clean_v1', JSON.stringify(hotels));
+        localStorage.setItem('suraj_portal_v14', JSON.stringify(hotels));
         renderAll();
       }
     }
@@ -301,7 +380,7 @@
       const price = document.getElementById('aDishPrice').value.trim();
       if (!dish || !price) { alert("Enter dish name and price!"); return; }
       foods.push({ dish, price });
-      localStorage.setItem('suraj_food_clean_v1', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v14', JSON.stringify(foods));
       document.getElementById('aDishName').value = '';
       document.getElementById('aDishPrice').value = '';
       renderAll();
@@ -309,8 +388,45 @@
 
     function deleteFood(index) {
       foods.splice(index, 1);
-      localStorage.setItem('suraj_food_clean_v1', JSON.stringify(foods));
+      localStorage.setItem('suraj_food_v14', JSON.stringify(foods));
       renderAll();
+    }
+
+    function openDetailModal(index) {
+      const h = hotels[index];
+      let rawPhone = h.phone;
+      if (rawPhone.startsWith('91') && rawPhone.length > 10) rawPhone = rawPhone.slice(2);
+      const displayPhone = "+91 " + rawPhone;
+
+      document.getElementById('mHotelImg').src = h.hotelImg;
+      document.getElementById('mLocation').innerText = "📍 " + h.location;
+      document.getElementById('mHotelName').innerText = h.name;
+      document.getElementById('mPrice').innerText = "₹ " + h.price + " / night";
+      document.getElementById('mOwnerImg').src = h.ownerImg;
+      document.getElementById('mOwnerName').innerText = h.owner;
+      document.getElementById('mOwnerPhone').innerText = displayPhone;
+      document.getElementById('mDetails').innerText = h.details || "जानकारी उपलब्ध नहीं है।";
+      
+      document.getElementById('mMapBtn').href = h.map;
+      document.getElementById('mPayBtn').onclick = function() {
+        alert("💳 Payment & QR Code Option:\nओनर के UPI नंबर या QR कोड पर ऑनलाइन भुगतान करने के लिए सीधे ओनर से संपर्क करें।");
+      };
+      document.getElementById('mBookBtn').onclick = function() {
+        closeDetailModal();
+        document.getElementById('fhotel').value = index;
+        document.getElementById('fname').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('fname').focus();
+      };
+
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === 'detailModal') closeDetailModal();
     }
 
     function renderAll() {
@@ -327,62 +443,3 @@
         const displayPhone = "+91 " + rawPhone;
 
         grid.innerHTML += `
-          <div class="card">
-            <img src="${h.hotelImg}" class="card-img" alt="Homestay">
-            <div class="card-body">
-              <h3>${h.name}</h3>
-              <p>📍 ${h.location}</p>
-              <div class="owner-box">
-                <img src="${h.ownerImg}" class="owner-pic" alt="Owner">
-                <div class="owner-details">
-                  <strong>Owner:</strong> ${h.owner}<br>
-                  <strong>Contact:</strong> ${displayPhone}
-                </div>
-              </div>
-              <div class="price">₹ ${h.price} / night</div>
-              <div class="btn-group">
-                <a href="tel:+${h.phone}" class="btn btn-call">📞 Call Owner</a>
-                <a href="${h.map}" target="_blank" class="btn">📍 Map</a>
-              </div>
-              <button class="btn-del" style="display: ${isAdmin ? 'block' : 'none'};" onclick="deleteHotel(${index})">🗑️ Delete Hotel</button>
-            </div>
-          </div>
-        `;
-        select.innerHTML += `<option value="${index}">${h.name} (₹${h.price}) - Owner: ${h.owner}</option>`;
-      });
-
-      const menuBox = document.getElementById('foodMenuBox');
-      menuBox.innerHTML = '';
-      foods.forEach((f, index) => {
-        menuBox.innerHTML += `
-          <div class="menu-item">
-            <span>${f.dish}</span>
-            <div>
-              <strong>₹ ${f.price}</strong>
-              ${isAdmin ? `<button style="margin-left:10px; background:#ef4444; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="deleteFood(${index})">✖</button>` : ''}
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function sendToWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById('fname').value;
-      const phone = document.getElementById('fphone').value;
-      const idNum = document.getElementById('fid').value;
-      const hotelIndex = document.getElementById('fhotel').value;
-      
-      const selectedHotel = hotels[hotelIndex];
-      const ownerWhatsApp = selectedHotel.phone;
-
-      const message = `Hello ${selectedHotel.owner}, I want to book a room!%0a%0a*Hotel:* ${selectedHotel.name}%0a*Guest Name:* ${name}%0a*Phone:* ${phone}%0a*ID Number:* ${idNum}`;
-
-      window.open(`https://wa.me/${ownerWhatsApp}?text=${message}`, '_blank');
-    }
-
-    renderAll();
-  </script>
-
-</body>
-</html>
